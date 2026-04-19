@@ -1,0 +1,19 @@
+code ~/robot/ro_test01
+
+ros2 launch orbbec_camera femto_bolt.launch.py 
+ros2 run rqt_image_view rqt_image_view /camera/color/image_raw 
+
+rm -rf build/ install/ log/
+colcon build --symlink-install
+source /opt/ros/humble/setup.bash
+source ~/robot/ro_test01/install/setup.bash  #每个终端都执行
+检查：ls ~/robot/ro_test01/install           ros2 pkg list | grep skeleton
+
+#ros2 launch orbbec_camera femto_bolt.launch.py 机器人相机
+ros2 launch skeleton_recognition usb_cam.launch.py #笔记本相机
+ros2 run skeleton_recognition skeleton_node
+
+ros2 run speech_interaction interaction_manager
+
+ros2 launch speech_interaction dialogue_demo.launch.py
+ros2 launch speech_interaction dialogue_panel_demo.launch.py
